@@ -1,6 +1,6 @@
 # Build your first kit
 
-> ⏱️ ~20 min · In 101 you *consumed* a kit. Here you *author* one — the smallest
+> ⏱️ ~20 min · In the last lesson you *used* a kit. Here you *author* one — the smallest
 > useful kit, built and run.
 
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real

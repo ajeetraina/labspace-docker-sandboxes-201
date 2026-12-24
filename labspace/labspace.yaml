@@ -1,6 +1,6 @@
 title: Docker Sandboxes 201 — Kits
 description: |
-  Author your own Docker Sandbox kits — package a tool and its network rule,
+  Use a ready-made kit, then author your own Docker Sandbox kits — package a tool and its network rule,
   put a language runtime in the box, give agents reusable skills, connect to
   services without exposing credentials, make kits configurable, capture them
   in sbxenv.yaml, and publish and sign them.
@@ -14,6 +14,8 @@ services:
     icon: terminal
 
 sections:
+  - title: Use your first kit
+    contentPath: 00-use-a-kit.md
   - title: Build your first kit
     contentPath: 00-build-your-first-kit.md
   - title: Add tools and runtimes

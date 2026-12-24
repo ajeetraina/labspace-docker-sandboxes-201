@@ -11,7 +11,7 @@ sbx env rm --force
 Remove the sandboxes you made by hand:
 
 ```bash no-run-button
-sbx rm --force req-echo-test hello-go acme-skills-demo acme-auth acme-payments
+sbx rm --force claude-mise req-echo-test hello-go acme-skills-demo acme-auth acme-payments
 ```
 
 And the demo token:
@@ -24,7 +24,7 @@ sbx secret rm acme-deploy -f
 sbx ls
 ```
 
-The **binding** you approved in lesson 4 stays in `~/.config/sbx/credentials.yaml`,
+The **binding** you approved in lesson 5 stays in `~/.config/sbx/credentials.yaml`,
 so you aren't asked again. Without the `acme-deploy` secret it does nothing; to
 remove it too, delete the `acme-deploy:` entry under `bindings:` in that file.
 
@@ -35,6 +35,7 @@ repository there if you don't want to keep it.
 
 ✅ You can now:
 
+- add a ready-made **kit** to a sandbox;
 - author a **mixin** kit — a tool plus the network rule it needs — and build it
   with `docker buildx`;
 - put a **runtime** in the box, with install-phase hooks and pinned versions;

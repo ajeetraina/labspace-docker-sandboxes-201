@@ -1,6 +1,6 @@
 # Docker Sandboxes 201 — Kits
 
-Author your own Docker Sandbox kits — package a tool and its network rule, put a language runtime in the box, give agents reusable skills, connect to services without exposing credentials, make kits configurable, capture them in sbxenv.yaml, and publish and sign them.
+Use a ready-made kit, then author your own Docker Sandbox kits — package a tool and its network rule, put a language runtime in the box, give agents reusable skills, connect to services without exposing credentials, make kits configurable, capture them in sbxenv.yaml, and publish and sign them.
 
 A hands-on [Labspace](https://github.com/dockersamples/labspace-starter) for
 [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`). Part of the
@@ -19,8 +19,9 @@ instructions panel is the standard Labspace interface.
 - Docker Desktop (or Docker Engine with Compose v2.39+)
 - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
-- Docker with `buildx`, and a Docker Hub account you can push to (lesson 6).
-- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 6).
+- An Anthropic account or key for Claude Code (lesson 1, `sbx secret set anthropic`).
+- Docker with `buildx`, and a Docker Hub account you can push to (lesson 7).
+- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 7).
 
 ## Start
 
@@ -35,13 +36,14 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 
 ## Lessons
 
-1. Build your first kit
-2. Add tools and runtimes
-3. Give your agents reusable skills
-4. Connect to services without exposing credentials
-5. Make your kits configurable
-6. Publish and share your kits
-7. Clean up and next steps
+1. Use your first kit
+2. Build your first kit
+3. Add tools and runtimes
+4. Give your agents reusable skills
+5. Connect to services without exposing credentials
+6. Make your kits configurable
+7. Publish and share your kits
+8. Clean up and next steps
 
 ## Tested
 
