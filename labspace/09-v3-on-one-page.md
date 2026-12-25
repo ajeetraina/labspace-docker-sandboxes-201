@@ -1,6 +1,6 @@
 # The v3 kit file on one page
 
-> ⏱️ ~10 min · Every top-level field you can use, and one exercise to check that you can
+> ⏱️ ~10 min · Slides: "201 on one page". Every top-level field you can use, and one exercise to check that you can
 > read a kit without help.
 
 ## Top-level fields
@@ -13,7 +13,7 @@
 | `displayName`, `description`, `author` | No | Labels for people |
 | `sourceUrl`, `iconUrl`, `licenses` | No | Where the source is, an image, and the licenses |
 | `version` | No | Used when the kit has no image tag, for example a local folder |
-| `provides` | No | What this kit brings, for example `go@1.27.1` |
+| `provides` | No | What this kit brings, for example `playwright@1.61.1` |
 | `requires` | No | What another kit must bring |
 | `integrates` | No | Works with this if it is there |
 | `conflicts` | No | Must not be used with this |
@@ -27,14 +27,16 @@ There is no field for the name of the kit. A kit is known by its image reference
 
 ## The capabilities you used
 
-| Capability | Used in | What it does |
+| Capability | Lines in `my-playwright.yaml` | What it does |
 |---|---|---|
-| `network-policy@1` | `req-echo`, `go-toolchain` | Opens or closes whole sites |
-| `network-policy@2` | `acme-api` | Also checks the method and the path |
-| `credential@1` | `acme-api` | The proxy adds a secret to a request |
-| `lifecycle@1` | `go-toolchain` | Runs setup commands and writes files |
-| `agent-context@1` | `req-echo`, `acme-skills` | Facts the agent can always read |
-| `agent-skill@1` | `acme-skills` | Steps the agent follows for one task |
+| `network-policy@2` | 21 to 34 | Opens or closes sites. Can also check the method and the path |
+| `lifecycle@1` | 36 to 53 | Runs setup commands and writes files |
+| `credential@1` | 55 to 67 | The proxy adds a secret to a request |
+| `agent-skill@1` | 69 to 73 | Steps the agent follows for one task |
+| `agent-context@1` | 75 to 77 | Facts the agent can always look up |
+
+The exercise below uses `network-policy@1`, the simpler version. It opens or closes whole
+sites only.
 
 All names start with `com.docker.sandbox/`. The
 [spec](https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/SPEC-v3.md#72-well-known-types)

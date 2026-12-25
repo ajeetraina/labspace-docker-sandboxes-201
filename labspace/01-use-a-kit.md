@@ -1,7 +1,7 @@
 # Use your first kit
 
 > In 101 you ran agents in plain sandboxes. Here you add a ready-made **kit**,
-> before you build your own in the next lesson.
+> before you build your own in the next lesson. Slides: "Add tools with a kit".
 
 A bare sandbox has the agent and your project. Real work needs more: a runtime, a
 linter, a test runner, maybe one extra host. **Kits** add those. A kit is a
@@ -14,7 +14,7 @@ reusable bundle of tools, config, and the network rules that go with them.
 
 ## Give the agent a browser
 
-Your agent can write a web page, but it cannot see it. `sbx/playwright` fixes that. It adds
+In 101 the agent wrote a web page, `hello.html`, but it could not see it. `sbx/playwright` fixes that. It adds
 [Playwright](https://playwright.dev), a tool for testing web pages, and a Chromium browser
 that runs without a window. Create a sandbox with the kit:
 
@@ -29,16 +29,16 @@ by one.
 Exit the agent (or switch to **Terminal 2**) and check that the tool is in the box:
 
 ```bash no-run-button
-sbx exec claude-playwright playwright --version
+sbx exec claude-playwright bash -lc "playwright --version"
 ```
 
 ## Take a screenshot
 
-The `project` folder has a small page, `hello.html`. Open it in the browser inside the
+The `project` folder of this lab has a small page with the same name. Open it in the browser inside the
 sandbox and save a picture:
 
 ```bash no-run-button
-sbx exec claude-playwright sh -c 'playwright screenshot "file://$PWD/hello.html" hello.png'
+sbx exec claude-playwright bash -lc 'playwright screenshot "file://$PWD/hello.html" hello.png'
 ```
 
 The project folder is shared, so the picture is on your machine too:
