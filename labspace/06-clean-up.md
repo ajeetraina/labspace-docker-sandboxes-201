@@ -14,6 +14,12 @@ Remove the sandboxes you made by hand:
 sbx rm --force claude-mise req-echo-test hello-go acme-skills-demo acme-auth acme-payments
 ```
 
+The kit folder from the exercise:
+
+```bash no-run-button
+rm -r my-first-kit
+```
+
 And the demo token:
 
 ```bash no-run-button
@@ -36,6 +42,7 @@ repository there if you don't want to keep it.
 ✅ You can now:
 
 - add a ready-made **kit** to a sandbox;
+- read every line of a v3 kit file;
 - author a **mixin** kit — a tool plus the network rule it needs — and build it
   with `docker buildx`;
 - put a **runtime** in the box, with install-phase hooks and pinned versions;

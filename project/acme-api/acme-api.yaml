@@ -2,13 +2,13 @@
 schemaVersion: "3"
 kind: mixin
 displayName: Acme deploy API
-description: Read access to the Acme deploy API, with a proxy-managed token
+description: Read access to the Acme deploy API
 
 args:
   team:
     required: true
     pattern: "^[a-z][a-z0-9-]*$"
-    description: Team slug, as used in the Acme API (for example, payments)
+    description: Team name in the Acme API, for example payments
   environment:
     default: staging
     enum: [staging, production]

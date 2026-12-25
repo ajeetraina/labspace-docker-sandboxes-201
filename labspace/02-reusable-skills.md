@@ -20,8 +20,24 @@ Use a **skill** for a multi-step task the agent should follow precisely; use
 The descriptor points at a skill directory in the image and a context file:
 
 ```bash no-run-button
-cat acme-skills/acme-skills.yaml
+cat -n acme-skills/acme-skills.yaml
 ```
+
+### Line by line
+
+| Lines | Part | What it does |
+|---|---|---|
+| 1 to 5 | `same start` | The first five lines work as before. |
+| 6 | `version` | Used when the kit has no image tag, for example a local folder. |
+| 8 to 9 | `type` | Add one skill to the agent. |
+| 10 | `name` | A label for this entry. |
+| 11 to 12 | `path` | The folder in the image that holds SKILL.md. |
+| 13 | `type` | Add instructions, as in req-echo. |
+| 14 | `config` | The settings for this capability. |
+| 15 | `contentFile` | Read the text from context.md, next to the YAML, in place of writing it here. |
+
+> `agent-skill@1` works in local sandboxes. Cloud sandboxes do not support it yet, so
+> 301 uses `agent-context@1` to guide the agent.
 
 The skill itself is just Markdown — a `SKILL.md` with a name/description and
 numbered steps, plus a `references/format.md` it can open:

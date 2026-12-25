@@ -1,4 +1,4 @@
-# A shareable environment: the kits + args a teammate needs, declared once.
+# The kits and values your team needs, written once.
 schemaVersion: "1"
 name: acme-dev
 agent: shell

@@ -50,8 +50,32 @@ ls
 Read the descriptor:
 
 ```bash no-run-button
-cat req-echo/req-echo.yaml
+cat -n req-echo/req-echo.yaml
 ```
+
+### Line by line
+
+The numbers match the output of `cat -n`.
+
+| Lines | Part | What it does |
+|---|---|---|
+| 1 | `syntax` | Picks the v3 kit builder. It must be the first line. |
+| 2 | `schemaVersion` | The kit format version. Always the text "3", with quotes. |
+| 3 | `kind` | This kit is a mixin. It adds to a workload. |
+| 4 | `displayName` | The name people see. It is only a label. |
+| 5 | `description` | One line that says what the kit does. |
+| 7 | `capabilities` | The list of things this kit asks the sandbox for. |
+| 8 | `type` | Ask for network access. @1 is the version of this capability. |
+| 9 | `config` | The settings for this one capability. |
+| 10 | `runtime` | These rules apply while the agent is working. |
+| 11 to 12 | `allow` | The only site this kit opens: httpbin.org. |
+| 14 | `type` | Add instructions that the agent can read. |
+| 15 | `config` | The settings for this capability. |
+| 16 | `content: \|` | The \| means the next lines are plain text, kept as written. |
+| 17 to 19 | `the text` | How to use the tool. The agent finds it through its CLAUDE.md or AGENTS.md. |
+
+The `@1` after a capability name is the version of that capability. It is not the
+kit format version, and it is not the `sbx` version.
 
 The first line is a magic comment: the descriptor **is** the build input, the way
 a `Dockerfile` is. Validation is **strict** — an unknown field fails the build.

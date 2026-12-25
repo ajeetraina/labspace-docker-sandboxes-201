@@ -43,11 +43,16 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 5. Connect to services without exposing credentials
 6. Make your kits configurable
 7. Publish and share your kits
-8. Clean up and next steps
+8. The v3 kit file on one page
+9. Clean up and next steps
 
 ## Tested
 
-Every command in the lessons was run for real, in order, on a Mac with
+> The line-by-line tables and lesson 8 were added after the last full run on a Mac. The
+> kit files were checked with the v3 spec parser. Run the host test again to refresh the
+> report.
+
+Every command in the earlier lessons was run for real, in order, on a Mac with
 `labspaces/sbx/test_host.py` from the
 [docker-workshop](https://github.com/ajeetraina/docker-workshop) repo. See
 [HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for each command and its output, and

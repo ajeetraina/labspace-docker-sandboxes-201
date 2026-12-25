@@ -2,7 +2,7 @@
 schemaVersion: "3"
 kind: mixin
 displayName: Acme team skills
-description: Acme's engineering conventions, packaged as agent skills.
+description: Acme's team rules, packaged as an agent skill
 version: "1.0.0"
 
 capabilities:

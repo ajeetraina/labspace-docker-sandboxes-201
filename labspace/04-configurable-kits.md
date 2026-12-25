@@ -51,8 +51,21 @@ is the `compose.yaml` for a sandbox: agent, kits, **and the args each kit needs*
 declared once and checked into the repo:
 
 ```bash no-run-button
-cat sbxenv.yaml
+cat -n sbxenv.yaml
 ```
+
+### Line by line
+
+| Lines | Part | What it does |
+|---|---|---|
+| 1 to 2 | `schemaVersion` | This is an environment file, not a kit. Its version is "1". |
+| 3 to 4 | `name, agent` | The sandbox name, and the workload name: shell. |
+| 5 to 6 | `kits` | The workload, from Docker Hub. |
+| 7 to 10 | `source, args` | Your local kit and the values it needs. |
+| 11 | `workspace` | Share this folder with the sandbox. |
+
+> **Two version numbers.** A kit file has `schemaVersion: "3"`. An environment file has
+> `schemaVersion: "1"`. They are different formats.
 
 Note `agent: shell` — the agent name must match the workload kit (`sbx/shell`).
 The `kits:` list mixes a published workload with a **local kit source plus its

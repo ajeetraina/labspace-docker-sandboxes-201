@@ -84,4 +84,5 @@ on a version tag (`v1.1.0` → image tags `1.1.0` and `1.1`).
 
 ----
 
-**You can now author, configure, publish, and sign kits.** Last: clean up. →
+**You can now author, configure, publish, and sign kits.** Next: the whole v3 file on
+one page. →

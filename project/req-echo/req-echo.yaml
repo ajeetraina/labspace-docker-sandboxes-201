@@ -2,7 +2,7 @@
 schemaVersion: "3"
 kind: mixin
 displayName: req-echo
-description: Echo an HTTP request through httpbin.org to see what a client sent
+description: Shows what a server receives from your request
 
 capabilities:
   - type: com.docker.sandbox/network-policy@1
@@ -15,5 +15,5 @@ capabilities:
     config:
       content: |
         # req-echo
-        `req-echo <path> [curl options]` sends a request to
-        https://httpbin.org/anything/<path> and prints what the server received.
+        `req-echo <path> [curl options]` sends a
+        request to httpbin.org and prints what the server got.

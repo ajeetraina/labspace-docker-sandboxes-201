@@ -28,5 +28,7 @@ sections:
     contentPath: 04-configurable-kits.md
   - title: Publish and share your kits
     contentPath: 05-publish-and-share.md
+  - title: The v3 kit file on one page
+    contentPath: 06-v3-on-one-page.md
   - title: Clean up and next steps
     contentPath: 06-clean-up.md
