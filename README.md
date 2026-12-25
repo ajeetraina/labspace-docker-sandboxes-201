@@ -1,6 +1,6 @@
 # Docker Sandboxes 201 — Kits
 
-Use a ready-made kit, then author your own Docker Sandbox kits — package a tool and its network rule, put a language runtime in the box, give agents reusable skills, connect to services without exposing credentials, make kits configurable, capture them in sbxenv.yaml, and publish and sign them.
+Give the agent a browser with a ready-made Playwright kit. Then build your own Playwright kit and read every line of its YAML: values, network rules, setup, a token the agent never sees, a skill, `sbxenv.yaml`, and publishing.
 
 A hands-on [Labspace](https://github.com/dockersamples/labspace-starter) for
 [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`). Part of the
@@ -20,8 +20,8 @@ instructions panel is the standard Labspace interface.
 - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
 - An Anthropic account or key for Claude Code (lesson 1, `sbx secret set anthropic`).
-- Docker with `buildx`, and a Docker Hub account you can push to (lesson 7).
-- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 7).
+- Docker with `buildx`, and a Docker Hub account you can push to (lesson 8).
+- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 8).
 
 ## Start
 
@@ -37,19 +37,27 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 ## Lessons
 
 1. Use your first kit
-2. Build your first kit
-3. Add tools and runtimes
-4. Give your agents reusable skills
-5. Connect to services without exposing credentials
-6. Make your kits configurable
-7. Publish and share your kits
-8. Clean up and next steps
+2. Read and build a Playwright kit
+3. Create a sandbox with your values
+4. Network rules and setup
+5. Send a report, keep the token safe
+6. Teach the agent
+7. sbxenv.yaml: write it all down
+8. Publish and share your kits
+9. The v3 kit file on one page
+10. Clean up and next steps
+
+All lessons use one kit, `project/my-playwright`. The lessons follow the 201 slides, and each
+lesson says which steps it covers.
 
 ## Tested
 
-Every command in the lessons was run for real, in order, on a Mac with
+> **Partly run.** The lessons now use the Playwright kit. The kit files pass the v3 spec
+> parser, and the image build works on a Mac. The other `sbx` commands have not all been run. The test report is
+> from an older version of this lab, with other kits. Run the host test to refresh it.
+
+The older version was run with
 `labspaces/sbx/test_host.py` from the
 [docker-workshop](https://github.com/ajeetraina/docker-workshop) repo. See
-[HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for each command and its output, and
-[host-test.yaml](host-test.yaml) for the reviewed exceptions (interactive steps
-the test ran non-interactively).
+[HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for its output, and
+[host-test.yaml](host-test.yaml) for the interactive steps that the test runs in another way.
