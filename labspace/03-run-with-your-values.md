@@ -24,6 +24,22 @@ sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=Example
 sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com
 ```
 
+`sbx` builds the kit, then asks about a token called `test-reports`:
+
+```text no-copy-button
+  This kit wants to use these credentials:
+    test-reports:  API key sent to reports.example.com (not set)
+
+  Approve these credentials?
+    1. Approve all
+    2. Review each
+    3. No   start without them
+  Choice [1-3, default 3]:
+```
+
+You do not need the token to take screenshots. Press **Enter** to start without it. You use
+it in lesson 5.
+
 You did not set `screen`, so it uses the default. Line 18 also makes it a variable in the
 sandbox:
 

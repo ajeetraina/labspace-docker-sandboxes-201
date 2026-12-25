@@ -3,6 +3,9 @@ substitute:
   - run: sbx run claude ./project --name claude-playwright --kit sbx/playwright
     with: sbx create claude ./project --name claude-playwright --kit sbx/playwright
     reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
+  - run: sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com
+    with: expect "$SBX_LABS/approve.exp" sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com | perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\e\][^\a]*(\a|\e\\)//g'
+    reason: "sbx asks about the optional report token even when it is not set; the test answers the prompt."
   - run: sbx create claude . --name web-report
     with: expect "$SBX_LABS/approve.exp" sbx create claude . --name web-report --kit ./my-playwright --kit-arg site=example.com | perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\e\][^\a]*(\a|\e\\)//g'
     reason: "the credential approval is an interactive prompt; the test answers it with 1 (Approve all), as the lesson says."

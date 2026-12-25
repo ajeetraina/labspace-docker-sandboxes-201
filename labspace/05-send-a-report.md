@@ -64,7 +64,7 @@ A sandbox gets its credentials when it is created, so make a new one:
 sbx create claude . --name web-report --kit ./my-playwright --kit-arg site=example.com
 ```
 
-`sbx` asks you to approve the request. It looks like this:
+`sbx` asks about the token again. This time it says `(stored)`, not `(not set)`:
 
 ```text no-copy-button
   This kit wants to use these credentials:
@@ -77,7 +77,8 @@ sbx create claude . --name web-report --kit ./my-playwright --kit-arg site=examp
   Choice [1-3, default 3]:
 ```
 
-Choose **1**. Your answer is saved, so you are asked only once.
+Choose **1**. Your answer is saved. If you already chose 1 in lesson 3, `sbx` may not ask
+again.
 
 ## 3. What does the agent hold?
 

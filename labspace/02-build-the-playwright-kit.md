@@ -89,7 +89,7 @@ value. Never pass a password as an arg, because args are plain text.
 ## Build it
 
 The build reads the YAML, checks it, and then makes the image. The first build takes a
-while, because it downloads Chromium:
+few minutes, because it downloads Chromium:
 
 ```bash no-run-button
 docker buildx build -f my-playwright/my-playwright.yaml -t my-playwright:dev my-playwright/

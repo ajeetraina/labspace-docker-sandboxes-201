@@ -52,8 +52,8 @@ lesson says which steps it covers.
 
 ## Tested
 
-> **Not run yet.** The lessons now use the Playwright kit. The kit files pass the v3 spec
-> parser, but the image build and the `sbx` commands have not been run. The test report is
+> **Partly run.** The lessons now use the Playwright kit. The kit files pass the v3 spec
+> parser, and the image build works on a Mac. The other `sbx` commands have not all been run. The test report is
 > from an older version of this lab, with other kits. Run the host test to refresh it.
 
 The older version was run with
