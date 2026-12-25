@@ -12,36 +12,63 @@ reusable bundle of tools, config, and the network rules that go with them.
 > command into a terminal tab. You need `sbx`, signed in, and your Claude
 > credential from 101 (`sbx secret set anthropic`).
 
-## Put real tools in the box
+## Give the agent a browser
 
-Instead of installing runtimes by hand every time, pull a kit that ships the
-tooling. `sbx/mise` adds [mise](https://mise.jdx.dev), a version manager, so the
-agent can run `mise use python@3.12` (or Node, Go and others) when it needs to:
+Your agent can write a web page, but it cannot see it. `sbx/playwright` fixes that. It adds
+[Playwright](https://playwright.dev), a tool for testing web pages, and a Chromium browser
+that runs without a window. Create a sandbox with the kit:
 
 ```bash no-run-button
-sbx run claude ./project --name claude-mise --kit sbx/mise
+sbx run claude ./project --name claude-playwright --kit sbx/playwright
 ```
 
-The network rules the tool needs come *with* the kit, so you don't allow them one
-by one. Exit the agent (or switch to **Terminal 2**) and check that the tool is
-in the box:
+The first run takes a little longer, because the kit installs the browser while the sandbox
+is being created. The network rules for that come *with* the kit, so you don't add them one
+by one.
+
+Exit the agent (or switch to **Terminal 2**) and check that the tool is in the box:
 
 ```bash no-run-button
-sbx exec claude-mise mise --version
+sbx exec claude-playwright playwright --version
 ```
 
-A kit is added when a sandbox is **created**. Using the same name again with
-`--kit` fails, because the sandbox already exists:
+## Take a screenshot
+
+The `project` folder has a small page, `hello.html`. Open it in the browser inside the
+sandbox and save a picture:
 
 ```bash no-run-button
-sbx run claude ./project --name claude-mise --kit sbx/mise
+sbx exec claude-playwright sh -c 'playwright screenshot "file://$PWD/hello.html" hello.png'
+```
+
+The project folder is shared, so the picture is on your machine too:
+
+```bash no-run-button
+ls -l project/hello.png
+```
+
+Open `project/hello.png` to see it. You did not install a browser tool on your machine.
+
+You can also ask the agent: *"Change the heading in hello.html, take a screenshot with
+Playwright, and check that it looks right."*
+
+> The kit has Chromium only, not Firefox or WebKit. To test a site on the internet, allow
+> that site first, as you did in 101.
+
+## A kit is added only at the start
+
+A kit is added when a sandbox is **created**. Using the same name again with `--kit` fails,
+because the sandbox already exists:
+
+```bash no-run-button
+sbx run claude ./project --name claude-playwright --kit sbx/playwright
 ```
 
 ## What a kit bundles
 
 | A kit can carry | Example |
 |---|---|
-| **Tools** | Python, Node, the Docker CLI, a database client |
+| **Tools** | a browser, Python, Node, a database client |
 | **The agent itself** | swap Claude Code for Codex, Copilot, or OpenCode |
 | **Config** | editor settings, pre-run setup scripts |
 | **Network rules** | the hosts those tools need |

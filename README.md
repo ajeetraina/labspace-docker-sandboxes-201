@@ -48,11 +48,11 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 
 ## Tested
 
-> The line-by-line tables and lesson 8 were added after the last full run on a Mac. The
-> kit files were checked with the v3 spec parser. Run the host test again to refresh the
-> report.
+> Lesson 1 (now with `sbx/playwright`), the line-by-line tables and lesson 8 were added
+> after the last full run on a Mac. The kit files were checked with the v3 spec parser. Run
+> the host test again to refresh the report.
 
-Every command in the earlier lessons was run for real, in order, on a Mac with
+Every command in the other lessons was run for real, in order, on a Mac with
 `labspaces/sbx/test_host.py` from the
 [docker-workshop](https://github.com/ajeetraina/docker-workshop) repo. See
 [HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for each command and its output, and

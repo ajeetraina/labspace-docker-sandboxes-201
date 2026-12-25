@@ -11,13 +11,14 @@ sbx env rm --force
 Remove the sandboxes you made by hand:
 
 ```bash no-run-button
-sbx rm --force claude-mise req-echo-test hello-go acme-skills-demo acme-auth acme-payments
+sbx rm --force claude-playwright req-echo-test hello-go acme-skills-demo acme-auth acme-payments
 ```
 
-The kit folder from the exercise:
+The kit folder from the exercise, and the screenshot from lesson 1:
 
 ```bash no-run-button
 rm -r my-first-kit
+rm -f hello.png
 ```
 
 And the demo token:

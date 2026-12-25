@@ -1,7 +1,7 @@
 # Reviewed exceptions for labspaces/sbx/test_host.py (see that file).
 substitute:
-  - run: sbx run claude ./project --name claude-mise --kit sbx/mise
-    with: sbx create claude ./project --name claude-mise --kit sbx/mise
+  - run: sbx run claude ./project --name claude-playwright --kit sbx/playwright
+    with: sbx create claude ./project --name claude-playwright --kit sbx/playwright
     reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
   - run: sbx run sbx/shell:1.1.0 --name acme-auth
     with: expect "$SBX_LABS/approve.exp" sbx create sbx/shell:1.1.0 . --name acme-auth --kit ./acme-api --kit-arg team=payments | perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\e\][^\a]*(\a|\e\\)//g'
@@ -28,7 +28,7 @@ substitute:
     with: '"$KIT_TCK" validate $DOCKERHUB_USER/acme-api:1.0.0'
     reason: "kit-tck 3.0.0-m.14, downloaded from the sandbox-kit-spec releases as the lesson describes."
 expect_fail:
-  - run: sbx run claude ./project --name claude-mise --kit sbx/mise
+  - run: sbx run claude ./project --name claude-playwright --kit sbx/playwright
     error: already exists
     reason: the lesson shows that re-using a name with --kit fails.
   - run: sbx create sbx/shell:1.1.0 --name acme-payments --kit ./acme-api
@@ -36,6 +36,6 @@ expect_fail:
     reason: the lesson shows creation refusing when the required team argument is missing.
 cleanup:
   - sbx env rm --force >/dev/null 2>&1 || true
-  - sbx rm --force claude-mise req-echo-test hello-go acme-skills-demo acme-auth acme-payments >/dev/null 2>&1 || true
+  - sbx rm --force claude-playwright req-echo-test hello-go acme-skills-demo acme-auth acme-payments >/dev/null 2>&1 || true
   - sbx secret rm acme-deploy -f >/dev/null 2>&1 || true
   - python3 -c "import os,yaml; p=os.path.expanduser('~/.config/sbx/credentials.yaml'); d=yaml.safe_load(open(p)); b=d.get('bindings',{}); b.pop('acme-deploy',None) is not None and yaml.safe_dump(d,open(p,'w'),sort_keys=False,indent=4)"
