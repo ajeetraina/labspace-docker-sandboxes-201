@@ -2,32 +2,34 @@
 
 ## Clean up
 
+![Clean up: sbx rm removes the sandboxes; your project folder stays](/images/clean-up.png)
+
 Remove the environment's sandbox:
 
-```bash no-run-button
+```bash
 sbx env rm --force
 ```
 
 Remove the sandboxes you made by hand:
 
-```bash no-run-button
+```bash
 sbx rm --force claude-playwright web-test web-report
 ```
 
 The kit folder from the exercise, and the screenshots:
 
-```bash no-run-button
+```bash
 rm -r my-first-kit
 rm -f hello.png page.png
 ```
 
 And the demo token:
 
-```bash no-run-button
+```bash
 sbx secret rm test-reports -f
 ```
 
-```bash no-run-button
+```bash
 sbx ls
 ```
 

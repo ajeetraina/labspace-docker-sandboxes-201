@@ -5,6 +5,8 @@
 
 ## Three times a kit can act
 
+![Three times a kit can act: image build, install, startup](/images/three-times-a-kit-can-act.png)
+
 | When | What our kit does |
 |---|---|
 | **Image build** | The Dockerfile installs Playwright and downloads Chromium. Done once. |
@@ -15,7 +17,9 @@ Put slow work early, and keep network access short.
 
 ## Network rules for setup
 
-```bash no-run-button
+![Network rules for setup: the install allow list](/images/network-rules-for-setup.png)
+
+```bash
 cat -n my-playwright/my-playwright.yaml | sed -n '20,34p'
 ```
 
@@ -31,6 +35,8 @@ sites close again before the agent starts, unless your own network policy opens 
 
 ## Network rules for testing
 
+![Network rules for testing: the runtime allow list](/images/network-rules-for-testing.png)
+
 | Lines | Part | What it does |
 |---|---|---|
 | 29 to 30 | `runtime, allow` | These rules apply while the agent is working. |
@@ -43,20 +49,20 @@ Line 31 opens a whole site. Lines 32 to 34 open one small part of a site. If you
 
 See the rules on the sandbox you made:
 
-```bash no-run-button
+```bash
 sbx policy ls web-test --wide
 ```
 
 Now test lines 32 to 34. `reports.example.com` is a made-up address. First a read, which
 the kit did not ask for:
 
-```bash no-run-button
+```bash
 sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\n' https://reports.example.com/v1/reports
 ```
 
 **`403`**. The proxy blocked it. Now a `POST`, which is allowed:
 
-```bash no-run-button
+```bash
 sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://reports.example.com/v1/reports
 ```
 
@@ -65,7 +71,9 @@ address.
 
 ## The setup command
 
-```bash no-run-button
+![The setup command: the lifecycle install hook](/images/the-setup-command.png)
+
+```bash
 cat -n my-playwright/my-playwright.yaml | sed -n '36,53p'
 ```
 
@@ -80,11 +88,13 @@ cat -n my-playwright/my-playwright.yaml | sed -n '36,53p'
 Chromium needs system libraries. They are installed with `apt` in the sandbox itself, so
 they cannot come with the image. If a hook fails, read its log:
 
-```bash no-run-button
+```bash
 sbx exec web-test ls /var/log/sbx-kits
 ```
 
 ## The settings file
+
+![Write a settings file: the files section](/images/write-a-settings-file.png)
 
 | Lines | Part | What it does |
 |---|---|---|
@@ -96,7 +106,7 @@ sbx exec web-test ls /var/log/sbx-kits
 Use `files` when a setting depends on a value the user gives. The `${{ }}` form is for the
 kit. A normal `$VAR` is left alone, because it belongs to the shell. See the result:
 
-```bash no-run-button
+```bash
 sbx exec web-test sh -c 'cat ~/.web-test/settings.json'
 ```
 

@@ -11,7 +11,9 @@
 
 ## Line by line
 
-```bash no-run-button
+![Teach the agent: agent-skill and agent-context](/images/teach-the-agent.png)
+
+```bash
 cat -n my-playwright/my-playwright.yaml | sed -n '69,77p'
 ```
 
@@ -27,11 +29,11 @@ see why that matters in 301.
 
 ## Read the skill and the context
 
-```bash no-run-button
+```bash
 cat my-playwright/take-screenshot/SKILL.md
 ```
 
-```bash no-run-button
+```bash
 cat my-playwright/context.md
 ```
 
@@ -39,13 +41,13 @@ cat my-playwright/context.md
 
 The skill is in the folder where the agent looks for skills:
 
-```bash no-run-button
+```bash
 sbx exec web-test sh -c 'ls ~/.claude/skills/take-screenshot'
 ```
 
 And the context is listed in the agent's `CLAUDE.md`:
 
-```bash no-run-button
+```bash
 sbx exec web-test sh -c 'grep -i playwright ~/.claude/CLAUDE.md'
 ```
 
@@ -53,7 +55,7 @@ sbx exec web-test sh -c 'grep -i playwright ~/.claude/CLAUDE.md'
 
 Open the agent and give it a task:
 
-```bash no-run-button no-test
+```bash no-test
 sbx run --name web-test
 ```
 
