@@ -4,10 +4,12 @@
 > you read one from the top, and build it.
 
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real
-> terminal **on your own machine**, opened in the folder you cloned. Copy each command into
-> a terminal tab. You need `sbx` (signed in) and Docker with `buildx`.
+> terminal **on your own machine**, opened in the folder you cloned. Press **Run** on a command
+> to type it into the terminal tab you have open (or copy it in yourself). You need `sbx` (signed in) and Docker with `buildx`.
 
 ## Three kinds of kit
+
+![Three kinds of kit: workload, mixin and set](/images/three-kinds-of-kit.png)
 
 | Kind | What it is |
 |---|---|
@@ -24,10 +26,12 @@ flowchart LR
 
 ## What is in the folder
 
+![Inside the Playwright kit: the YAML, the .dockerfile and context.md](/images/inside-the-playwright-kit.png)
+
 The rest of 201 uses one kit, `my-playwright`. It is a small version of the ready-made
 Playwright kit from the last lesson.
 
-```bash no-run-button
+```bash
 cd project
 ls my-playwright
 ```
@@ -43,7 +47,9 @@ Together they become one normal container image.
 
 ## Read the first lines
 
-```bash no-run-button
+![Read the YAML: the first lines, syntax, schemaVersion, kind, labels, version, provides](/images/read-the-yaml-first-lines.png)
+
+```bash
 cat -n my-playwright/my-playwright.yaml | sed -n '1,18p'
 ```
 
@@ -61,6 +67,8 @@ Lines 1 to 3 start every v3 mixin. Only `schemaVersion` and `kind` are required 
 
 ## Ask for the website to test
 
+![Ask for the website to test: the site argument](/images/ask-for-the-website.png)
+
 Every team tests a different website. With an **arg**, one kit works for all of them.
 
 | Lines | Part | What it does |
@@ -75,6 +83,8 @@ The pattern must match the whole value, so `Example.com` with a capital E is ref
 
 ## Choose the screen size
 
+![Choose the screen size: the screen argument](/images/choose-the-screen-size.png)
+
 | Lines | Part | What it does |
 |---|---|---|
 | 14 | `screen` | The name of the second value. |
@@ -88,10 +98,12 @@ value. Never pass a password as an arg, because args are plain text.
 
 ## Build it
 
+![Build the kit: docker buildx build checks every field in the YAML](/images/build-the-kit.png)
+
 The build reads the YAML, checks it, and then makes the image. The first build takes a
 few minutes, because it downloads Chromium:
 
-```bash no-run-button
+```bash
 docker buildx build -f my-playwright/my-playwright.yaml -t my-playwright:dev my-playwright/
 ```
 

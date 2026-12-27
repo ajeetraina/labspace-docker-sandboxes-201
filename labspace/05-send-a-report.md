@@ -16,9 +16,13 @@ flowchart LR
   P -.->|"GET: 403"| X["blocked"]
 ```
 
+![Send a report, keep the token safe: the host proxy adds the real token](/images/send-a-report-keep-the-token-safe.png)
+
 ## Ask for the token
 
-```bash no-run-button
+![Ask for the report token: the credential capability](/images/ask-for-the-report-token.png)
+
+```bash
 cat -n my-playwright/my-playwright.yaml | sed -n '55,67p'
 ```
 
@@ -34,6 +38,8 @@ You can take screenshots without a token, so this part is optional. That is why 
 worked without one.
 
 ## Where the token goes
+
+![Where the token goes: inject domain, header and format](/images/where-the-token-goes.png)
 
 | Lines | Part | What it does |
 |---|---|---|
@@ -52,7 +58,7 @@ stops, so a kit cannot send your token to a site it did not ask to open.
 
 Type any demo value when asked. Do not use a real token:
 
-```bash no-run-button
+```bash
 sbx secret set test-reports
 ```
 
@@ -60,7 +66,7 @@ sbx secret set test-reports
 
 A sandbox gets its credentials when it is created, so make a new one:
 
-```bash no-run-button
+```bash
 sbx create claude . --name web-report --kit ./my-playwright --kit-arg site=example.com
 ```
 
@@ -82,13 +88,13 @@ again.
 
 ## 3. What does the agent hold?
 
-```bash no-run-button
+```bash
 sbx exec web-report printenv REPORT_TOKEN
 ```
 
 `proxy-managed`. That is a placeholder, not your token. Send a report with it:
 
-```bash no-run-button
+```bash
 sbx exec web-report sh -c 'curl -sS -o /dev/null -w "%{http_code}\n" -X POST -H "Authorization: Bearer $REPORT_TOKEN" https://reports.example.com/v1/reports'
 ```
 

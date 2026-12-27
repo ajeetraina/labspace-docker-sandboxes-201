@@ -1,10 +1,12 @@
 # sbxenv.yaml: write it all down
 
+![sbxenv.yaml: write it all down, line by line](/images/sbxenv-write-it-all-down.png)
+
 > ⏱️ ~10 min · Slides: 201, step 19. One file in place of a long command.
 
 You saw `sbxenv.yaml` in 101. Now it also lists a kit and its values:
 
-```bash no-run-button
+```bash
 cat -n sbxenv.yaml
 ```
 
@@ -23,20 +25,20 @@ cat -n sbxenv.yaml
 
 `plan` changes nothing:
 
-```bash no-run-button
+```bash
 sbx env plan
 ```
 
 ## Run it
 
-```bash no-run-button
+```bash
 sbx env run
 ```
 
 Approve the workspace when asked. Everyone who has this folder gets the same sandbox with
 the same command. From **Terminal 2**, in the `project` folder, check the screen size:
 
-```bash no-run-button
+```bash
 sbx env exec -- printenv SCREEN
 ```
 

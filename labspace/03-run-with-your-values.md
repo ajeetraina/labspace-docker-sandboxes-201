@@ -7,20 +7,22 @@
 
 `site` is required. Leave it out and see what happens:
 
-```bash no-run-button
+```bash
 sbx create claude . --kit ./my-playwright --name web-test
 ```
 
 `sbx` stops and tells you that `site` is missing. It checks the values **before** it creates
 the sandbox. A value that does not match the pattern is refused too:
 
-```bash no-run-button
+```bash
 sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=Example.com
 ```
 
 ## 2. Create it
 
-```bash no-run-button
+![Create a sandbox with your values: sbx create checks required, pattern and enum](/images/create-with-your-values.png)
+
+```bash
 sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com
 ```
 
@@ -43,7 +45,7 @@ it in lesson 5.
 You did not set `screen`, so it uses the default. Line 18 also makes it a variable in the
 sandbox:
 
-```bash no-run-button
+```bash
 sbx exec web-test printenv SCREEN
 ```
 
@@ -51,7 +53,9 @@ You should see `desktop`. For the phone size, you would add `--kit-arg screen=mo
 
 ## 3. Check what is in the sandbox
 
-```bash no-run-button
+![What is in the sandbox: Claude Code, Playwright and Chromium](/images/what-is-in-the-sandbox.png)
+
+```bash
 sbx exec web-test bash -lc "playwright --version"
 ```
 
@@ -60,16 +64,18 @@ Claude Code comes from the workload. Playwright and Chromium come from your kit.
 
 ## 4. Take a screenshot
 
+![Take a screenshot: Playwright opens the page in Chromium inside the sandbox](/images/take-a-screenshot.png)
+
 The browser runs in the sandbox, and the picture lands in your project folder:
 
-```bash no-run-button
+```bash
 sbx exec web-test bash -lc "playwright screenshot https://example.com page.png"
 ls -l page.png
 ```
 
 Open `page.png` to see it. Now your own page, in the size of a phone:
 
-```bash no-run-button
+```bash
 sbx exec web-test bash -lc 'playwright screenshot --device "iPhone 13" "file://$PWD/hello.html" hello.png'
 ls -l hello.png
 ```
@@ -79,7 +85,7 @@ ls -l hello.png
 The kit opened `example.com` only. For other sites, your own network policy decides. With
 Balanced, this one is blocked:
 
-```bash no-run-button
+```bash
 sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\n' https://example.org
 ```
 

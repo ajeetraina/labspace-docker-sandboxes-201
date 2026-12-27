@@ -8,17 +8,20 @@ linter, a test runner, maybe one extra host. **Kits** add those. A kit is a
 reusable bundle of tools, config, and the network rules that go with them.
 
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real
-> terminal **on your own machine**, opened in the folder you cloned. Copy each
-> command into a terminal tab. You need `sbx`, signed in, and your Claude
+> terminal **on your own machine**, opened in the folder you cloned. Press **Run**
+> on a command to type it into the terminal tab you have open (or copy it in
+> yourself). You need `sbx`, signed in, and your Claude
 > credential from 101 (`sbx secret set anthropic`).
 
 ## Give the agent a browser
+
+![Add tools with a kit: sbx run --kit adds the kit when it creates the sandbox](/images/add-tools-with-a-kit.png)
 
 In 101 the agent wrote a web page, `hello.html`, but it could not see it. `sbx/playwright` fixes that. It adds
 [Playwright](https://playwright.dev), a tool for testing web pages, and a Chromium browser
 that runs without a window. Create a sandbox with the kit:
 
-```bash no-run-button
+```bash
 sbx run claude ./project --name claude-playwright --kit sbx/playwright
 ```
 
@@ -28,7 +31,7 @@ by one.
 
 Exit the agent (or switch to **Terminal 2**) and check that the tool is in the box:
 
-```bash no-run-button
+```bash
 sbx exec claude-playwright bash -lc "playwright --version"
 ```
 
@@ -37,13 +40,13 @@ sbx exec claude-playwright bash -lc "playwright --version"
 The `project` folder of this lab has a small page with the same name. Open it in the browser inside the
 sandbox and save a picture:
 
-```bash no-run-button
+```bash
 sbx exec claude-playwright bash -lc 'playwright screenshot "file://$PWD/hello.html" hello.png'
 ```
 
 The project folder is shared, so the picture is on your machine too:
 
-```bash no-run-button
+```bash
 ls -l project/hello.png
 ```
 
@@ -60,7 +63,7 @@ Playwright, and check that it looks right."*
 A kit is added when a sandbox is **created**. Using the same name again with `--kit` fails,
 because the sandbox already exists:
 
-```bash no-run-button
+```bash
 sbx run claude ./project --name claude-playwright --kit sbx/playwright
 ```
 

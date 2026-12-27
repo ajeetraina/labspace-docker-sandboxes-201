@@ -5,6 +5,8 @@
 
 ## Top-level fields
 
+![201 on one page: the v3 kit file](/images/v3-kit-file-on-one-page.png)
+
 | Field | Needed? | What it does |
 |---|---|---|
 | `# syntax=docker/sandbox-kit:3` | Yes, line 1 | Picks the v3 kit builder |
@@ -48,7 +50,7 @@ lists the rest, and the
 
 Make a mixin that opens one more site. Create the folder and the file:
 
-```bash no-run-button
+```bash
 mkdir -p my-first-kit
 cat > my-first-kit/my-first-kit.yaml <<'EOF'
 # syntax=docker/sandbox-kit:3
@@ -68,7 +70,7 @@ EOF
 
 This kit has no Dockerfile. That is fine: a mixin can carry only rules. Build it:
 
-```bash no-run-button
+```bash
 docker buildx build -f my-first-kit/my-first-kit.yaml -t my-first-kit:dev my-first-kit/
 ```
 

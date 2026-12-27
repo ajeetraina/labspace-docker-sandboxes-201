@@ -10,21 +10,23 @@ consumers can trust it.
 
 ## 1. Log in to the registry
 
-```bash no-run-button
+```bash
 docker login
 ```
 
 Set the Docker Hub namespace you can push to — **your username** (or an org):
 
-```bash no-run-button
+```bash
 export DOCKERHUB_USER=your-dockerhub-username
 ```
 
 ## 2. Build multi-platform and push
 
+![Publish your kit: build and push, check, sign](/images/publish-your-kit.png)
+
 One command builds for both architectures and pushes the manifest list:
 
-```bash no-run-button
+```bash
 docker buildx build -f ./my-playwright/my-playwright.yaml --platform linux/amd64,linux/arm64 -t $DOCKERHUB_USER/my-playwright:1.0.0 --push ./my-playwright
 ```
 
@@ -41,13 +43,13 @@ for your platform from the
 (on macOS with the GitHub CLI:
 `gh release download -R docker/sandbox-kit-spec -p 'kit-tck_*_darwin_arm64.tar.gz' && tar -xzf kit-tck_*.tar.gz`), then:
 
-```bash no-run-button
+```bash
 ./kit-tck validate $DOCKERHUB_USER/my-playwright:1.0.0
 ```
 
 ## 4. Sign it (and let consumers enforce the signature)
 
-```bash no-run-button no-test
+```bash no-test
 sbx kit sign $DOCKERHUB_USER/my-playwright:1.0.0
 ```
 
